@@ -29,3 +29,10 @@ backend/artifacts/*
 .idea/
 .vscode/
 *.log
+# Test/scratch JSON files (not part of the project)
+bt_*.json
+train_*.json
+wf_*.json
+ingest_test.json
+phase8_walk_forward_results.json
+phase9_backtest_results.json

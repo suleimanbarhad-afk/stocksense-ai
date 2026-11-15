@@ -1,6 +1,0 @@
-﻿{
-  "naive": {"dir_mean": 0.4992, "dir_std": 0.0452, "r2_mean": -0.9769, "rmse_mean": 0.0239},
-  "linear_regression": {"dir_mean": 0.4798, "dir_std": 0.0269, "r2_mean": -0.0083, "rmse_mean": 0.0173},
-  "lstm": {"dir_mean": 0.5205, "dir_std": 0.0329, "r2_mean": -0.8790, "rmse_mean": 0.0219},
-  "gru": {"dir_mean": 0.5069, "dir_std": 0.0459, "r2_mean": -0.0471, "rmse_mean": 0.0173}
-}

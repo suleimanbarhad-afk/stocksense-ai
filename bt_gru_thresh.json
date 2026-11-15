@@ -1,0 +1,1 @@
+﻿{"symbol": "AAPL", "model_type": "gru", "horizon": 1, "threshold": 0.005}

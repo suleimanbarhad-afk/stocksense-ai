@@ -1,0 +1,1 @@
+﻿{"symbol": "AAPL", "model_type": "gru", "horizon": 1, "train_ratio": 0.70, "transaction_cost_bps": 10, "slippage_bps": 5, "initial_capital": 10000}

@@ -1,3 +1,4 @@
+![StockSense AI Banner](screenshots/stocksense-banner.png)
 # StockSense AI
 
 A production-oriented stock market prediction and analytics platform built with Machine Learning, Deep Learning, and modern software engineering.

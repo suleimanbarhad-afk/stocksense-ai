@@ -11,12 +11,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /build
 
-# Install deps into an isolated wheel directory
+# Copy project files
 COPY pyproject.toml /build/pyproject.toml
 COPY backend /build/backend
-RUN pip install --upgrade pip && \
-    pip wheel --wheel-dir=/wheels -e ".[dev]" 2>/dev/null || \
-    pip install --prefix=/install .
+
+# Install all deps directly into the builder's site-packages
+RUN pip install --upgrade pip && pip install -e ".[dev]"
 
 # ============ Stage 2: Runtime ============
 FROM python:3.12-slim AS runtime
@@ -26,7 +26,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PYTHONPATH=/app/backend
 
-# Runtime deps only (no build tools!)
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libpq5 curl \
     && rm -rf /var/lib/apt/lists/* \
@@ -34,7 +33,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Copy installed packages from builder
+# Copy installed Python packages from builder
 COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
 

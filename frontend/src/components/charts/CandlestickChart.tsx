@@ -1,5 +1,5 @@
 ﻿import { useEffect, useRef } from 'react';
-import { createChart, ColorType } from 'lightweight-charts';
+import { createChart, ColorType, CandlestickSeries, HistogramSeries } from 'lightweight-charts';
 import type { PriceBar } from '../../types';
 
 interface Props { data: PriceBar[]; height?: number; }
@@ -23,8 +23,8 @@ export function CandlestickChart({ data, height = 400 }: Props) {
       height,
     });
 
-    // @ts-ignore — v4 runtime API (types loaded from v5 by mistake)
-    const candleSeries = chart.addCandlestickSeries({
+    // v5 API: Use the imported Series definitions
+    const candleSeries = chart.addSeries(CandlestickSeries, {
       upColor: '#10b981',
       downColor: '#ef4444',
       borderUpColor: '#10b981',
@@ -43,12 +43,12 @@ export function CandlestickChart({ data, height = 400 }: Props) {
       }))
     );
 
-    // @ts-ignore — v4 runtime API
-    const volumeSeries = chart.addHistogramSeries({
+    const volumeSeries = chart.addSeries(HistogramSeries, {
       color: '#475569',
       priceFormat: { type: 'volume' },
       priceScaleId: '',
     });
+
     volumeSeries.priceScale().applyOptions({
       scaleMargins: { top: 0.8, bottom: 0 },
     });

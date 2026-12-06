@@ -36,7 +36,7 @@ curl http://localhost:8000/health
 ## Application Screenshots
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](https://raw.githubusercontent.com/suleimanbarhad-afk/stocksense-ai/main/screenshots/dashboard.png)
 
 ### Stock Explorer
 ![Stock Explorer](screenshots/stock-explorer.png)

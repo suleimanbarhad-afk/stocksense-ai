@@ -33,3 +33,13 @@ docker compose up --build -d
 
 # Wait 2 minutes, then verify
 curl http://localhost:8000/health
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Stock Explorer
+![Stock Explorer](screenshots/stock-explorer.png)
+
+### API Documentation
+![API Documentation](screenshots/api-documentation.png)

@@ -47,6 +47,8 @@ COPY backend /app/backend
 
 # Set application ownership
 RUN chown -R appuser:appuser /app
+
+# Run as non-root user
 USER appuser
 
 EXPOSE 8000
@@ -54,4 +56,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
     CMD curl -f http://localhost:8000/health || exit 1
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+# Start database migrations and API
+CMD ["sh", "/app/backend/start.sh"]

@@ -1,3 +1,4 @@
+
 services:
   db:
     image: postgres:16-alpine
@@ -50,10 +51,11 @@ services:
       api:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:5173/health"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:5173/health"]
       interval: 30s
       timeout: 3s
       retries: 2
+      start_period: 10s
 
   # expose api port only in dev; in prod, use reverse proxy
   # Uncomment if you want direct external access to the API:

@@ -1,3 +1,4 @@
+
 # ============ Stage 1: Builder ============
 FROM python:3.12-slim AS builder
 
@@ -13,10 +14,11 @@ WORKDIR /build
 
 # Copy project files
 COPY pyproject.toml /build/pyproject.toml
+COPY README.md /build/README.md
 COPY backend /build/backend
 
-# Install all deps directly into the builder's site-packages
-RUN pip install --upgrade pip && pip install -e ".[dev]"
+# Install production dependencies only
+RUN pip install --upgrade pip && pip install .
 
 # ============ Stage 2: Runtime ============
 FROM python:3.12-slim AS runtime
@@ -37,11 +39,13 @@ WORKDIR /app
 COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
 
-# Copy app code
+# Copy application files
 COPY pyproject.toml /app/pyproject.toml
+COPY README.md /app/README.md
 COPY alembic.ini /app/alembic.ini
 COPY backend /app/backend
 
+# Set application ownership
 RUN chown -R appuser:appuser /app
 USER appuser
 
